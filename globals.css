@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #0A0A0F;
+  --color-s1: #111118;
+  --color-s2: #16161F;
+  --color-s3: #1C1C28;
+  --color-border: #1E1E2E;
+  --color-text: #F0F0FF;
+  --color-sub: #A0A0C0;
+  --color-muted: #6B6B8A;
+  --color-teal: #00D4AA;
+  --color-teal2: #00F5C4;
+  --color-orange: #FF6B35;
+  --color-orange2: #FF9A35;
+  --color-violet: #A855F7;
+  --color-red: #FF3B5C;
+}
+
+@layer base {
+  body {
+    @apply bg-[#05050A] text-text antialiased;
+  }
+}
+
+.letter-spacing-logo {
+  letter-spacing: 0.05em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer utilities {
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+
+  .bg-conic {
+    background-image: conic-gradient(from 0deg, var(--color-teal), var(--color-orange), var(--color-violet), var(--color-teal));
+  }
+
+  .markdown-body {
+    @apply space-y-2;
+  }
+  .markdown-body p {
+    @apply leading-relaxed;
+  }
+  .markdown-body strong {
+    @apply font-bold text-teal;
+  }
+  .markdown-body code {
+    @apply bg-black/20 px-1.5 py-0.5 rounded text-[13px] font-mono border border-white/10;
+  }
+  .markdown-body pre {
+    @apply bg-black/40 p-3 rounded-xl border border-white/10 overflow-x-auto my-2;
+  }
+  .markdown-body ul, .markdown-body ol {
+    @apply pl-4 space-y-1;
+  }
+  .markdown-body ul {
+    @apply list-disc;
+  }
+  .markdown-body ol {
+    @apply list-decimal;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
